@@ -74,6 +74,7 @@ export const fr: Dict = {
     noSpeech: "La lecture à voix haute n'est pas prise en charge par ce navigateur.",
     image: "Image :",
     noTimeLimit: "Sans limite de temps",
+    notFound: "Cette page n’existe pas. Elle a peut-être été déplacée.",
   },
   alt: {
     portrait: "Tatyana Amugo lors d'une conférence, en haut marron et jupe bleu marine, avec son badge.",

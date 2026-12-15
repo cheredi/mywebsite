@@ -512,7 +512,8 @@ main {
 }
 
 .no-intro .loader,
-.loader[data-done="true"] {
+.loader[data-done="true"],
+html:not(.js) .loader {
   display: none;
 }
 
@@ -2275,7 +2276,21 @@ button.nav__icon {
 .lost h1 {
   font-size: clamp(3rem, 10vw, 8rem);
   letter-spacing: -0.055em;
-  margin: 16px 0 28px;
+  margin: 16px 0 12px;
+}
+
+.lost__note {
+  max-width: 34ch;
+  margin: 0 auto 28px;
+  color: var(--fg-2);
+}
+
+.lost__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 28px;
 }
 
 /* ================= Responsive ================= */
@@ -2570,8 +2585,63 @@ html.a11y .a11y-caption {
     visibility: visible !important;
   }
 
+  /* A compact two-column page: sections flow across pages, single entries don't split. */
+  .resume {
+    padding: 0;
+    font-size: 10pt;
+  }
+
+  .resume .spec__guides {
+    display: none;
+  }
+
+  .resume__top {
+    flex-wrap: nowrap;
+    padding-bottom: 14px;
+  }
+
+  .resume__name {
+    font-size: 34pt;
+  }
+
+  .resume__summary {
+    margin-top: 8px;
+  }
+
+  .resume__contact {
+    font-size: 9pt;
+    gap: 2px;
+  }
+
   .resume__section {
+    grid-template-columns: 1.15in minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  .resume__h {
+    break-after: avoid;
+  }
+
+  .resume__entry {
     break-inside: avoid;
-    padding-block: 14px;
+  }
+
+  .resume__entry + .resume__entry {
+    margin-top: 10px;
+  }
+
+  .resume__entry h3 {
+    font-size: 11.5pt;
+  }
+
+  .resume__entry p {
+    font-size: 9pt;
+  }
+
+  .resume__entry ul {
+    margin-top: 4px;
+    gap: 2px;
+    font-size: 9.5pt;
   }
 }

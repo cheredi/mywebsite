@@ -11,6 +11,7 @@ npm run dev        # http://localhost:3000
 npm run lint
 npm run typecheck
 npm run build
+npm run verify     # checks the build: metadata, cards, JSON-LD, links, PDF, redirects, no-JS
 ```
 
 ## Content
@@ -34,6 +35,30 @@ All copy is Tatyana's own and lives in `content/` — edit it there, not in comp
 
 Animated elements are only hidden when JavaScript runs (`.js` on `<html>`), so the page is fully
 readable without it.
+
+## Sharing and search
+
+Each page sets its full metadata through `pageMetadata()` in `lib/seo.tsx`. Next.js replaces
+a parent's `openGraph`, `twitter` and `alternates` rather than merging them, so pages must not
+set those fields by hand. Each page also emits one JSON-LD graph: the page node, Person and
+WebSite, plus breadcrumbs, the project and its demo video where they apply.
+
+- **Social cards**: `opengraph-image.tsx` per route, drawn in `lib/og.tsx` and served as
+  1200 × 630 JPEGs under 300 KB (some messaging apps skip larger previews). Home and Resume
+  show her portrait. Project cards lead with the project title and the same visual as the
+  project's card on the home page.
+- **Preview film**: `public/videos/hello.mp4`, the real intro recorded frame by frame
+  (10 s, 1280 × 720, 24 fps, silent H.264, faststart). Only the home page links it: apps that
+  prefer video would otherwise show the same film for every project. After changing the intro
+  or the hero, run `npm run build && npm run capture:film`. This needs Playwright and ffmpeg.
+- **Résumé PDF**: `public/resume.pdf`, printed from `/resume` with the print stylesheet. After
+  changing experience, projects, education or skills, run `npm run build && npm run generate:resume`.
+  `npm run verify` fails if the PDF is missing a heading that `/resume` has.
+- **Sitemap dates** come from `CONTENT_UPDATED` in `content/site.ts`. Bump it when the copy changes.
+- **Icons**: `npm run generate:favicons` builds every icon from `assets/monogram-mask.png`,
+  cream on berry.
+- **Redirects** from her earlier site live in `lib/redirects.json` (301s). Security and
+  cache headers are set in `next.config.ts`.
 
 ## Contact
 

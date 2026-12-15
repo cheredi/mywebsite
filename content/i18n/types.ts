@@ -83,6 +83,7 @@ export interface Dict {
     noSpeech: string;
     image: string;
     noTimeLimit: string;
+    notFound: string;
   };
   alt: { portrait: string; ona: string; shipping: string };
   proof: [string, string, string, string];

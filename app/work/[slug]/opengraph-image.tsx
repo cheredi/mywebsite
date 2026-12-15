@@ -1,21 +1,25 @@
-import { OG_SIZE, renderOg } from "@/lib/og";
+import { OG_CONTENT_TYPE, OG_SIZE, renderProjectOg } from "@/lib/og";
 import { projects } from "@/content/projects";
 import { PERSON } from "@/content/site";
 
-export const alt = `Project by ${PERSON.name}`;
+export const alt = `A project by ${PERSON.name}, Product & AI Builder in Toronto`;
 export const size = OG_SIZE;
-export const contentType = "image/png";
+export const contentType = OG_CONTENT_TYPE;
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+type Props = { params: Promise<{ slug: string }> };
+
+export default async function Image({ params }: Props) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  return renderOg({
-    eyebrow: (project?.badge ?? "Featured Projects").toUpperCase(),
-    title: PERSON.name,
-    subtitle: project?.title ?? "",
+  const index = projects.findIndex((p) => p.slug === slug);
+  const project = projects[index];
+  return renderProjectOg({
+    slug,
+    title: project?.title ?? "",
+    eyebrow: (project?.badge ? `${project.badge} project` : "Featured project").toUpperCase(),
+    index: index + 1,
   });
 }

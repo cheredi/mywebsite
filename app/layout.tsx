@@ -16,7 +16,7 @@ import Nav from "@/components/layout/Nav";
 import Connect from "@/components/layout/Connect";
 import SkipLink from "@/components/prefs/SkipLink";
 import ReadAloud from "@/components/prefs/ReadAloud";
-import { PERSON, SEO, SITE_URL } from "@/content/site";
+import { PERSON, SEO, SITE_URL, THEME_COLORS } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,16 +25,22 @@ export const metadata: Metadata = {
   description: SEO.description,
   applicationName: PERSON.name,
   authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.name,
+  // Pages replace these with their own (lib/seo.ts pageMetadata); this is the fallback.
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "en_CA", siteName: PERSON.name, url: SITE_URL },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true, "max-image-preview": "large" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  appleWebApp: { capable: true, title: PERSON.name, statusBarStyle: "default" },
+  formatDetection: { telephone: false, address: false, email: false },
 };
 
+// Only for visitors without JavaScript: the boot script below rewrites both
+// tags to her chosen theme, so a Dark choice on a light OS gets a dark browser bar.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1ece4" },
-    { media: "(prefers-color-scheme: dark)", color: "#121010" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
   ],
 };
 
@@ -45,7 +51,8 @@ export const viewport: Viewport = {
 //  - intro: full on first visit, curtain-only on later home loads, none otherwise
 const BOOT = `(function(){var d=document.documentElement;d.classList.add('js');
 function g(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}}
-try{var t=g('ta-theme')||'system';var dk=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dk?'dark':'light';d.dataset.themePref=t;}catch(e){}
+try{var t=g('ta-theme')||'system';var dk=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);d.dataset.theme=dk?'dark':'light';d.dataset.themePref=t;
+document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=dk?'${THEME_COLORS.dark}':'${THEME_COLORS.light}'});}catch(e){}
 var L={en:'en-CA',es:'es',fr:'fr-CA',hi:'hi',sw:'sw',zh:'zh-Hans'};var l=g('ta-lang');if(!L[l])l='en';d.dataset.lang=l;d.lang=L[l];
 var a=g('ta-a11y')==='1';if(a)d.classList.add('a11y');
 try{var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;var seen=g('ta-intro');if(rm||a){d.classList.add('no-intro')}else if(seen){d.classList.add(location.pathname==='/'?'intro-short':'no-intro')}}catch(e){d.classList.add('no-intro')}})();`;

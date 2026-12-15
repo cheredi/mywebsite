@@ -74,6 +74,7 @@ export const sw: Dict = {
     noSpeech: "Kivinjari hiki hakitumii kipengele cha kusoma kwa sauti.",
     image: "Picha:",
     noTimeLimit: "Hakuna kikomo cha muda",
+    notFound: "Ukurasa huu haupo. Huenda umehamishwa.",
   },
   alt: {
     portrait: "Tatyana Amugo kwenye mkutano, akiwa amevaa blauzi ya kahawia, sketi ya bluu iliyokolea na beji ya jina lake.",

@@ -73,6 +73,7 @@ export const en: Dict = {
     noSpeech: "Read-aloud isn't supported in this browser.",
     image: "Image:",
     noTimeLimit: "No time limit",
+    notFound: "This page doesn’t exist. It may have moved.",
   },
   alt: {
     portrait: "Tatyana Amugo at a conference, wearing a brown top, a navy skirt and her name badge.",

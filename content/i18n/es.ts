@@ -74,6 +74,7 @@ export const es: Dict = {
     noSpeech: "Este navegador no admite la lectura en voz alta.",
     image: "Imagen:",
     noTimeLimit: "Sin límite de tiempo",
+    notFound: "Esta página no existe. Puede que se haya movido.",
   },
   alt: {
     portrait: "Tatyana Amugo en una conferencia, con blusa marrón, falda azul marino y su gafete.",

@@ -74,6 +74,7 @@ export const zh: Dict = {
     noSpeech: "此浏览器不支持朗读功能。",
     image: "图片：",
     noTimeLimit: "不限时",
+    notFound: "此页面不存在，可能已被移动。",
   },
   alt: {
     portrait: "Tatyana Amugo 在一次会议上，身穿棕色上衣和藏青色半身裙，佩戴着姓名牌。",
