@@ -138,8 +138,7 @@ export function breadcrumbs(path: string, items: { name: string; path: string }[
   };
 }
 
-/** YouTube watch URL → video id, for demo links. */
-export const youtubeId = (href: string) => /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/.exec(href)?.[1] ?? null;
+export { youtubeId } from "@/lib/youtube";
 
 /** One connected JSON-LD graph per page (nodes refer to each other by @id). */
 export function JsonLd({ data }: { data: Record<string, unknown>[] }) {

@@ -74,6 +74,9 @@ export const en: Dict = {
     image: "Image:",
     noTimeLimit: "No time limit",
     notFound: "This page doesn’t exist. It may have moved.",
+    freshInk: "Fresh ink",
+    newWork: "New",
+    privacyNote: "No cookies or tracking. Your language, theme and accessibility choices stay in this browser, and videos load from YouTube only when you press play.",
   },
   alt: {
     portrait: "Tatyana Amugo at a conference, wearing a brown top, a navy skirt and her name badge.",

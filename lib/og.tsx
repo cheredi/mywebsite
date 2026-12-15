@@ -22,7 +22,9 @@ async function asJpeg(image: ImageResponse) {
 
 const C = { cream: "#f1ece4", paper: "#f8f5f0", ink: "#121010", ink2: "#2a2423", muted: "#776d68", berry: "#6b1934", dark: "#221e1d", onDarkMuted: "rgba(241,236,228,0.6)" };
 
-const file = (...p: string[]) => readFile(join(process.cwd(), ...p));
+// Cards are prerendered at build time, so these reads never run in a deployed
+// function: keep the tracer from pulling the whole project into its bundle.
+const file = (...p: string[]) => readFile(join(/* turbopackIgnore: true */ process.cwd(), ...p));
 const dataUrl = (buf: Buffer, type: string) => `data:${type};base64,${buf.toString("base64")}`;
 
 async function fonts() {

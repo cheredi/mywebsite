@@ -8,6 +8,7 @@ import { useShell } from "@/components/motion/Shell";
 import { usePrefs } from "@/components/prefs/Prefs";
 import SettingsPanel from "@/components/prefs/SettingsPanel";
 import TLink from "@/components/motion/TLink";
+import HelloTour, { MONOGRAM_EVENT } from "@/components/motion/HelloTour";
 
 /** Floating pill (email · accessibility · monogram · preferences · menu) and its full-screen menu. */
 export default function Nav() {
@@ -34,6 +35,20 @@ export default function Nav() {
   const closeMenu = () => {
     lenis?.start();
     setOpen(false);
+  };
+  // Quick taps on the monogram (each within 1.2 s of the last): 3 sweeps the
+  // hero name's weight, 5 says hello in every language (HelloTour). Taps after
+  // the first don't navigate again.
+  const taps = useRef({ count: 0, at: 0 });
+  const onMonogram = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    const now = performance.now();
+    const t = taps.current;
+    t.count = now - t.at < 1200 ? t.count + 1 : 1;
+    t.at = now;
+    if (t.count > 1) event.preventDefault();
+    if (t.count === 3 || t.count === 5) window.dispatchEvent(new CustomEvent(MONOGRAM_EVENT, { detail: t.count }));
+    if (t.count >= 5) t.count = 0;
   };
   const closePrefs = useCallback(() => setPrefsOpen(false), []);
   const focusPrefs = useCallback(() => prefsBtn.current?.focus(), []);
@@ -103,7 +118,7 @@ export default function Nav() {
             <path d="M5.8 8.2 10 9l4.2-.8M10 9v3.2m0 0-2 3.4m2-3.4 2 3.4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </button>
-        <TLink href="/" className="nav__brand" aria-label={`${PERSON.name}, ${t.ui.home}`} onClick={closeMenu}>
+        <TLink href="/" className="nav__brand" aria-label={`${PERSON.name}, ${t.ui.home}`} onClick={onMonogram}>
           <Image src="/images/monogram-light.png" alt="" width={105} height={96} priority />
         </TLink>
         <button
@@ -138,6 +153,7 @@ export default function Nav() {
       </header>
 
       <SettingsPanel open={prefsOpen} onClose={closePrefs} returnFocus={focusPrefs} />
+      <HelloTour />
 
       <div ref={menu} id="site-menu" className="menu" aria-hidden={!open}>
         <nav className="menu__list" aria-label="Site">

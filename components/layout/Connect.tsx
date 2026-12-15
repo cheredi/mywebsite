@@ -104,6 +104,7 @@ export default function Connect() {
           >
             {t.ui.backToTop}
           </button>
+          <p className="curtain__privacy">{t.ui.privacyNote}</p>
         </div>
       </div>
     </footer>

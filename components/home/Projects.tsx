@@ -1,57 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { projects } from "@/content/projects";
-import { PROJECT_MEDIA } from "@/content/media";
 import { useDict } from "@/components/prefs/Prefs";
-import type { Dict } from "@/content/i18n";
 import { EASE, gsap, reducedMotion, useGSAP } from "@/lib/motion";
 import SectionHead from "@/components/ui/SectionHead";
 import TLink from "@/components/motion/TLink";
 import Arrow from "@/components/ui/Arrow";
-import type { Project } from "@/content/types";
-
-const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona" };
-
-function Visual({ project, t }: { project: Project; t: Dict }) {
-  const media = PROJECT_MEDIA[project.slug];
-  if (media) {
-    const alt = ALT[project.slug] ? t.alt[ALT[project.slug]] : media.alt;
-    return (
-      <figure className="card__shot">
-        <Image src={media.src} width={media.width} height={media.height} alt={alt} sizes="(max-width: 1024px) 90vw, 640px" />
-        <figcaption className="a11y-caption" style={{ padding: "8px 12px" }}>
-          {t.ui.image} {alt}
-        </figcaption>
-      </figure>
-    );
-  }
-  if (project.slug === "rag-interview-prep") {
-    // A question and rubric line from her Interview Arcade (ML Engineer track).
-    const q = t.arcade.data.ml_engineer[0];
-    return (
-      <div className="qa" aria-hidden="true">
-        <div className="qa__bubble">
-          <span className="mono">{t.arcade.question}</span>
-          {q.question}
-        </div>
-        <div className="qa__bubble qa__bubble--me">{q.rubric[0]}</div>
-        <div className="qa__bubble">
-          <span className="mono">{t.arcade.rubric}</span>
-          {q.rubric[1]}
-        </div>
-      </div>
-    );
-  }
-  return (
-    <div className="frames" aria-hidden="true">
-      {Array.from({ length: 12 }, (_, i) => (
-        <span key={i} className={i === 6 ? "hot" : undefined} />
-      ))}
-    </div>
-  );
-}
+import ProjectVisual from "@/components/ui/ProjectVisual";
+import FreshNote from "@/components/motion/FreshNote";
 
 export default function Projects() {
   const t = useDict();
@@ -131,6 +88,7 @@ export default function Projects() {
                       <TLink href={`/work/${project.slug}`} transitionLabel={copy.title}>
                         {copy.title}
                       </TLink>
+                      <FreshNote date={project.addedAt} kind="project" id={project.slug} />
                     </h3>
                     <p className="card__desc">{copy.description}</p>
                     {meta.map((m) => (
@@ -173,7 +131,7 @@ export default function Projects() {
                     </div>
                   </div>
                   <div className="card__visual">
-                    <Visual project={project} t={t} />
+                    <ProjectVisual project={project} t={t} />
                   </div>
                 </div>
               </article>

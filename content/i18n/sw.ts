@@ -75,6 +75,9 @@ export const sw: Dict = {
     image: "Picha:",
     noTimeLimit: "Hakuna kikomo cha muda",
     notFound: "Ukurasa huu haupo. Huenda umehamishwa.",
+    freshInk: "Mpya kabisa",
+    newWork: "Mpya",
+    privacyNote: "Hakuna vidakuzi wala ufuatiliaji. Lugha, mandhari na chaguo zako za ufikivu hubaki kwenye kivinjari hiki, na video hupakiwa kutoka YouTube pale tu unapobonyeza kucheza.",
   },
   alt: {
     portrait: "Tatyana Amugo kwenye mkutano, akiwa amevaa blauzi ya kahawia, sketi ya bluu iliyokolea na beji ya jina lake.",

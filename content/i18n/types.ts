@@ -84,6 +84,11 @@ export interface Dict {
     image: string;
     noTimeLimit: string;
     notFound: string;
+    /** Handwritten beside a Substack post from the last two months. */
+    freshInk: string;
+    /** Handwritten beside a project added in the last two months. */
+    newWork: string;
+    privacyNote: string;
   };
   alt: { portrait: string; ona: string; shipping: string };
   proof: [string, string, string, string];

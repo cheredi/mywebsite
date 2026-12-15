@@ -36,6 +36,20 @@ All copy is Tatyana's own and lives in `content/` — edit it there, not in comp
 Animated elements are only hidden when JavaScript runs (`.js` on `<html>`), so the page is fully
 readable without it.
 
+### Small touches
+
+- **Margin notes** (`FreshNote.tsx`): a handwritten "Fresh ink" beside posts from the last two
+  months, and "New" beside a project whose `addedAt` (ISO date in `content/projects.ts`) is that
+  recent. Each note writes itself once per visit. The pen strokes come from `lib/hand`, a
+  single-stroke font (EMS Readability Italic, SIL OFL, licence in `lib/hand/OFL.txt`). Hindi,
+  Chinese and accessibility mode get a plain italic note instead.
+- **Monogram**: tap the nav monogram three times to sweep her name's weight; five times for
+  "Hello" in every site language (`HelloTour.tsx`). Both skip under reduced motion.
+- **Demo videos**: project pages with a YouTube demo show a poster that links to YouTube.
+  Clicking it swaps in a youtube-nocookie player, so nothing loads from Google before then.
+  `npm run verify` checks this.
+- Projects without a screenshot show their drawn visual (`ProjectVisual.tsx`) on their page.
+
 ## Sharing and search
 
 Each page sets its full metadata through `pageMetadata()` in `lib/seo.tsx`. Next.js replaces

@@ -75,6 +75,9 @@ export const es: Dict = {
     image: "Imagen:",
     noTimeLimit: "Sin límite de tiempo",
     notFound: "Esta página no existe. Puede que se haya movido.",
+    freshInk: "Recién escrito",
+    newWork: "Nuevo",
+    privacyNote: "Sin cookies ni rastreo. Tu idioma, tema y opciones de accesibilidad se quedan en este navegador, y los videos se cargan desde YouTube solo cuando pulsas reproducir.",
   },
   alt: {
     portrait: "Tatyana Amugo en una conferencia, con blusa marrón, falda azul marino y su gafete.",

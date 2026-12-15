@@ -75,6 +75,9 @@ export const zh: Dict = {
     image: "图片：",
     noTimeLimit: "不限时",
     notFound: "此页面不存在，可能已被移动。",
+    freshInk: "新鲜出炉",
+    newWork: "新",
+    privacyNote: "没有 Cookie，也没有跟踪。你的语言、主题和无障碍设置只保存在此浏览器中；视频只会在你点击播放后才从 YouTube 加载。",
   },
   alt: {
     portrait: "Tatyana Amugo 在一次会议上，身穿棕色上衣和藏青色半身裙，佩戴着姓名牌。",

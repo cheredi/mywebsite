@@ -75,6 +75,9 @@ export const fr: Dict = {
     image: "Image :",
     noTimeLimit: "Sans limite de temps",
     notFound: "Cette page n’existe pas. Elle a peut-être été déplacée.",
+    freshInk: "Tout frais",
+    newWork: "Nouveau",
+    privacyNote: "Ni cookies ni pistage. Vos choix de langue, de thème et d’accessibilité restent dans ce navigateur, et les vidéos ne se chargent depuis YouTube que lorsque vous lancez la lecture.",
   },
   alt: {
     portrait: "Tatyana Amugo lors d'une conférence, en haut marron et jupe bleu marine, avec son badge.",

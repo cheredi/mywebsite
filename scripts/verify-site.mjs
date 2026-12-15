@@ -191,6 +191,8 @@ try {
     check(tags(html, "link").some((l) => l.rel === "alternate" && l.type === "application/rss+xml"), `${where} no RSS alternate`);
     check(tags(html, "link").some((l) => l.rel === "manifest"), `${where} no manifest link`);
     for (const h of links) if (h.startsWith("/") && !h.startsWith("//")) internalLinks.add(h.split("#")[0] || "/");
+    // Nothing loads from YouTube until a visitor presses play.
+    check(!/<iframe\b/.test(html) && !/src="https:\/\/[^"]*(youtube|ytimg)/.test(html), `${where} loads YouTube before play`);
   }
 
   for (const link of internalLinks) {
