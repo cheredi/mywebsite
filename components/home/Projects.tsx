@@ -72,7 +72,7 @@ export default function Projects() {
             const copy = t.projects[project.slug];
             // The long "Under the Hood" note lives on the project page; position matches the English source.
             const meta = copy.meta.filter((_, k) => project.meta?.[k]?.label !== "Under the Hood");
-            const dark = i < 2;
+            const dark = i % 4 < 2;
             return (
               <article key={project.slug} className={`card card--${i % 4}`} style={{ ["--i" as string]: i }}>
                 <div className="card__shade" />

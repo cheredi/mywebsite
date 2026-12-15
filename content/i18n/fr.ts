@@ -83,6 +83,7 @@ export const fr: Dict = {
     portrait: "Tatyana Amugo lors d'une conférence, en haut marron et jupe bleu marine, avec son badge.",
     ona: "L'application web ONA, qui présente une conscience spatiale réinventée pour les personnes malvoyantes.",
     shipping: "Le prototype d'assistant de configuration des expéditions demandant aux marchands « Que vendez-vous ? »",
+    privacylens: "L'application PrivacyLens : « Lire les petits caractères, en langage clair. »",
   },
   proof: [
     "Projets IA clés livrés",
@@ -91,6 +92,17 @@ export const fr: Dict = {
     "Impact de l'automatisation des workflows ERP (%)",
   ],
   projects: {
+    privacylens: {
+      title: "PrivacyLens - Explication des politiques de confidentialité par l'IA",
+      description:
+        "Un assistant propulsé par l'IA qui explique les politiques de confidentialité des sites web en langage clair, répond aux questions à leur sujet preuves à l'appui, et dit franchement ce qu'une politique laisse flou ou ne dit pas du tout. Chaque constat renvoie à l'extrait exact dont il provient.",
+      meta: [
+        { label: "Philosophie", text: "Informer, pas persuader : pas de score de confidentialité, pas d'étiquette « sûr/dangereux », pas de recommandation sur l'usage d'un service." },
+        { label: "Sous le capot", text: "Les politiques sont nettoyées, découpées en segments qui respectent les sections, vectorisées avec Sentence Transformers et indexées dans FAISS pour la session uniquement. Les réponses sont générées uniquement à partir des extraits récupérés, en JSON validé par Pydantic, et chaque citation est vérifiée par rapport à ce qui a réellement été récupéré : les sources inventées sont supprimées et les affirmations non étayées sont signalées. La récupération d'URL est protégée contre le SSRF, le texte des politiques est traité comme non fiable pour résister à l'injection de prompts, et 86 tests couvrent le pipeline de bout en bout." },
+      ],
+      tags: ["RAG", "FAISS", "Sentence Transformers", "OpenAI", "Pydantic", "Streamlit"],
+      links: ["Démo en direct", "Dépôt GitHub"],
+    },
     "shipping-setup-assistant": {
       title: "Prototype d'assistant de configuration des expéditions (exercice façon Shopify)",
       description:

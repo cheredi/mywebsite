@@ -5,7 +5,7 @@ import { PROJECT_MEDIA } from "@/content/media";
 import type { Dict } from "@/content/i18n";
 import type { Project } from "@/content/types";
 
-const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona" };
+const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona", privacylens: "privacylens" };
 
 /** The visual each project shows: her screenshot, or a drawn stand-in (RAG, anomaly detection). */
 export default function ProjectVisual({ project, t }: { project: Project; t: Dict }) {

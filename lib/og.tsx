@@ -76,7 +76,7 @@ export async function renderOg({ script, eyebrow, title, subtitle }: { script: s
 
 /** The same visual each project card shows on the home page, redrawn for Satori. */
 async function projectVisual(slug: string): Promise<ReactNode> {
-  const shots: Record<string, string> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona" };
+  const shots: Record<string, string> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona", privacylens: "privacylens" };
   if (shots[slug]) {
     const src = dataUrl(await file("assets/og", `${shots[slug]}.jpg`), "image/jpeg");
     return (

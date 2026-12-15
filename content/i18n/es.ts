@@ -83,6 +83,7 @@ export const es: Dict = {
     portrait: "Tatyana Amugo en una conferencia, con blusa marrón, falda azul marino y su gafete.",
     ona: "La aplicación web de ONA, que presenta la conciencia espacial reinventada para personas con discapacidad visual.",
     shipping: "El prototipo del asistente de configuración de envíos preguntando a los comerciantes “¿Qué vendes?”",
+    privacylens: "La aplicación PrivacyLens: “Lee la letra pequeña, en lenguaje sencillo.”",
   },
   proof: [
     "Proyectos clave de IA entregados",
@@ -91,6 +92,17 @@ export const es: Dict = {
     "Impacto de la automatización de flujos ERP (%)",
   ],
   projects: {
+    privacylens: {
+      title: "PrivacyLens - Explicador de políticas de privacidad con IA",
+      description:
+        "Un asistente con IA que explica las políticas de privacidad de los sitios web en lenguaje sencillo, responde preguntas sobre ellas con evidencia y es franco sobre lo que una política deja poco claro o no dice en absoluto. Cada hallazgo enlaza al fragmento exacto del que proviene.",
+      meta: [
+        { label: "Filosofía", text: "Informar, no persuadir: sin puntuaciones de privacidad, sin etiquetas de “seguro/inseguro” y sin recomendaciones sobre si usar o no un servicio." },
+        { label: "Bajo el capó", text: "Las políticas se limpian, se dividen en fragmentos que respetan las secciones, se vectorizan con Sentence Transformers y se indexan en FAISS solo durante la sesión. Las respuestas se generan únicamente a partir de los fragmentos recuperados, como JSON validado con Pydantic, y cada cita se comprueba contra lo que realmente se recuperó: las fuentes inventadas se eliminan y las afirmaciones sin respaldo se señalan. La descarga de URL está protegida contra SSRF, el texto de las políticas se trata como no confiable para resistir la inyección de prompts y 86 pruebas cubren el pipeline de extremo a extremo." },
+      ],
+      tags: ["RAG", "FAISS", "Sentence Transformers", "OpenAI", "Pydantic", "Streamlit"],
+      links: ["Demo en vivo", "Repositorio en GitHub"],
+    },
     "shipping-setup-assistant": {
       title: "Prototipo de asistente de configuración de envíos (tarea estilo Shopify)",
       description:

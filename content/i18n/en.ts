@@ -82,6 +82,7 @@ export const en: Dict = {
     portrait: "Tatyana Amugo at a conference, wearing a brown top, a navy skirt and her name badge.",
     ona: "The ONA web app, introducing spatial awareness reimagined for the visually impaired.",
     shipping: "The Shipping Setup Assistant prototype asking merchants “What are you selling?”",
+    privacylens: "The PrivacyLens app: “Read the fine print — in plain language.”",
   },
   proof: proofStats.map((s) => s.label) as Dict["proof"],
   projects: Object.fromEntries(

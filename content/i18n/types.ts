@@ -90,7 +90,7 @@ export interface Dict {
     newWork: string;
     privacyNote: string;
   };
-  alt: { portrait: string; ona: string; shipping: string };
+  alt: { portrait: string; ona: string; shipping: string; privacylens: string };
   proof: [string, string, string, string];
   projects: Record<string, ProjectCopy>;
   experience: Record<string, { role: string; location: string; bullets: string[] }>;

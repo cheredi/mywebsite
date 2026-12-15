@@ -83,6 +83,7 @@ export const sw: Dict = {
     portrait: "Tatyana Amugo kwenye mkutano, akiwa amevaa blauzi ya kahawia, sketi ya bluu iliyokolea na beji ya jina lake.",
     ona: "Programu ya wavuti ya ONA, inayowasilisha ufahamu wa mazingira uliobuniwa upya kwa watu wenye ulemavu wa kuona.",
     shipping: "Mfano wa Msaidizi wa Kuweka Usafirishaji ukiwauliza wafanyabiashara “Unauza nini?”",
+    privacylens: "Programu ya PrivacyLens: “Soma maandishi madogo, kwa lugha rahisi.”",
   },
   proof: [
     "Miradi mikuu ya AI iliyokamilishwa",
@@ -91,6 +92,17 @@ export const sw: Dict = {
     "Athari ya uendeshaji otomatiki wa mifumo ya ERP (%)",
   ],
   projects: {
+    privacylens: {
+      title: "PrivacyLens - Mfafanuzi wa Sera za Faragha kwa AI",
+      description:
+        "Msaidizi unaoendeshwa na AI unaofafanua sera za faragha za tovuti kwa lugha rahisi, kujibu maswali kuzihusu kwa ushahidi, na kuwa wazi kuhusu kile ambacho sera haikielezi vizuri au haikitaji kabisa. Kila matokeo yanaunganishwa na kipande halisi yalikotoka.",
+      meta: [
+        { label: "Falsafa", text: "Kuarifu, si kushawishi: hakuna alama za faragha, hakuna lebo za “salama/si salama”, wala mapendekezo kuhusu kutumia huduma fulani au la." },
+        { label: "Ndani ya Mfumo", text: "Sera husafishwa, hugawanywa katika vipande vinavyoheshimu sehemu zake, hubadilishwa kuwa vekta kwa Sentence Transformers na kuorodheshwa kwenye FAISS kwa kipindi hicho tu. Majibu hutolewa kutoka kwa vipande vilivyopatikana pekee kama JSON iliyothibitishwa na Pydantic, na kila nukuu hukaguliwa dhidi ya kile kilichopatikana kweli: vyanzo vya kubuni huondolewa na madai yasiyo na ushahidi huwekewa alama. Upakuaji wa URL umelindwa dhidi ya SSRF, maandishi ya sera huchukuliwa kuwa yasiyoaminika ili kuzuia prompt injection, na majaribio 86 yanashughulikia mfumo mzima." },
+      ],
+      tags: ["RAG", "FAISS", "Sentence Transformers", "OpenAI", "Pydantic", "Streamlit"],
+      links: ["Onyesho la Moja kwa Moja", "Hazina ya GitHub"],
+    },
     "shipping-setup-assistant": {
       title: "Mfano wa Msaidizi wa Kuweka Usafirishaji (Zoezi la Mtindo wa Shopify)",
       description:

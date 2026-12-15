@@ -83,9 +83,21 @@ export const zh: Dict = {
     portrait: "Tatyana Amugo 在一次会议上，身穿棕色上衣和藏青色半身裙，佩戴着姓名牌。",
     ona: "ONA 网页应用，为视障人士重新构想的空间感知。",
     shipping: "运费设置助手原型，正在询问商家“你在卖什么？”",
+    privacylens: "PrivacyLens 应用：“用浅白的语言读懂细则。”",
   },
   proof: ["交付的核心 AI 项目", "AI 工作流中手动工作量的减少 (%)", "数据分析带来的营销提升 (%)", "ERP 工作流自动化的成效 (%)"],
   projects: {
+    privacylens: {
+      title: "PrivacyLens - AI 隐私政策解读助手",
+      description:
+        "一个由 AI 驱动的助手，用浅白的语言解释网站的隐私政策，凭证据回答相关问题，并坦率指出政策中含糊或根本没有提到的内容。每一条发现都链接回它所出自的原文片段。",
+      meta: [
+        { label: "理念", text: "只告知，不劝说：没有隐私评分，没有“安全/不安全”标签，也不建议是否使用某项服务。" },
+        { label: "技术细节", text: "政策文本经过清洗，按章节切分成片段，用 Sentence Transformers 生成向量，并仅在当前会话中建立 FAISS 索引。回答只依据检索到的片段生成，输出经 Pydantic 校验的 JSON；每条引用都会与实际检索到的内容核对：虚构的来源会被删除，缺乏依据的说法会被标记。URL 抓取做了 SSRF 防护，政策文本被视为不可信输入以抵御提示注入，86 个测试覆盖整个流程。" },
+      ],
+      tags: ["RAG", "FAISS", "Sentence Transformers", "OpenAI", "Pydantic", "Streamlit"],
+      links: ["在线演示", "GitHub 仓库"],
+    },
     "shipping-setup-assistant": {
       title: "运费设置助手原型（Shopify 风格作业）",
       description:

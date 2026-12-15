@@ -13,7 +13,7 @@ import ProjectVisual from "@/components/ui/ProjectVisual";
 import { youtubeId } from "@/lib/youtube";
 import Arrow from "@/components/ui/Arrow";
 
-const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona" };
+const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona", privacylens: "privacylens" };
 
 export default function ProjectView({ slug }: { slug: string }) {
   const t = useDict();
