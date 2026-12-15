@@ -62,7 +62,7 @@ WebSite, plus breadcrumbs, the project and its demo video where they apply.
   generate:og`. Rerun that after changing a title, the hero copy or a project's visual, or adding
   a project. Home and Resume show her portrait. Project cards lead with the project title and the
   same visual as the project's card on the home page. The cards are files rather than routes
-  because Netlify's server function could not draw them.
+  because sharp, which encodes them, fails to load in Netlify's server function.
 - **Preview film**: `public/videos/hello.mp4`, the real intro recorded frame by frame
   (10 s, 1280 × 720, 24 fps, silent H.264, faststart). Only the home page links it: apps that
   prefer video would otherwise show the same film for every project. After changing the intro
