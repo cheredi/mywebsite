@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
 import { PROJECT_MEDIA } from "@/content/media";
 import { PERSON } from "@/content/site";
-import { JsonLd, PERSON_ID, absolute, breadcrumbs, pageMetadata, personSchema, webPage, websiteSchema, youtubeId } from "@/lib/seo";
+import { JsonLd, PERSON_ID, absolute, breadcrumbs, ogImagePath, pageMetadata, personSchema, webPage, websiteSchema, youtubeId } from "@/lib/seo";
 import ProjectView from "@/components/pages/ProjectView";
 
 export const dynamicParams = false;
@@ -58,7 +58,7 @@ export default async function ProjectPage({ params }: Props) {
             author: { "@id": PERSON_ID },
             creator: { "@id": PERSON_ID },
             keywords: project.tags.join(", "),
-            image: absolute(media ? media.src : `${path}/opengraph-image`),
+            image: absolute(media ? media.src : ogImagePath(path)),
             ...(videos.length ? { video: videos } : {}),
             ...(project.links?.length ? { sameAs: project.links.filter((l) => !youtubeId(l.href)).map((l) => l.href) } : {}),
           },

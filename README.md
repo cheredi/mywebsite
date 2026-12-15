@@ -57,10 +57,12 @@ a parent's `openGraph`, `twitter` and `alternates` rather than merging them, so 
 set those fields by hand. Each page also emits one JSON-LD graph: the page node, Person and
 WebSite, plus breadcrumbs, the project and its demo video where they apply.
 
-- **Social cards**: `opengraph-image.tsx` per route, drawn in `lib/og.tsx` and served as
-  1200 × 630 JPEGs under 300 KB (some messaging apps skip larger previews). Home and Resume
-  show her portrait. Project cards lead with the project title and the same visual as the
-  project's card on the home page.
+- **Social cards**: static 1200 × 630 JPEGs in `public/og/`, under 300 KB (some messaging apps
+  skip larger previews). They are drawn in `lib/og.tsx` and saved by `npm run build && npm run
+  generate:og`. Rerun that after changing a title, the hero copy or a project's visual, or adding
+  a project. Home and Resume show her portrait. Project cards lead with the project title and the
+  same visual as the project's card on the home page. The cards are files rather than routes
+  because sharp, which encodes them, fails to load in Netlify's server function.
 - **Preview film**: `public/videos/hello.mp4`, the real intro recorded frame by frame
   (10 s, 1280 × 720, 24 fps, silent H.264, faststart). Only the home page links it: apps that
   prefer video would otherwise show the same film for every project. After changing the intro
