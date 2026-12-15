@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { LINKS, PERSON } from "@/content/site";
 import { useDict } from "@/components/prefs/Prefs";
 import { EASE, gsap, reducedMotion, useGSAP } from "@/lib/motion";
@@ -10,6 +10,7 @@ import { useWeightHover } from "@/components/motion/useWeightHover";
 import TLink from "@/components/motion/TLink";
 import LocalTime from "@/components/ui/LocalTime";
 import Arrow from "@/components/ui/Arrow";
+import { MONOGRAM_EVENT } from "@/components/motion/HelloTour";
 
 // Shared with the intro curtain so both request the identical image.
 export const PORTRAIT = { src: "/images/tatyana-portrait.webp", width: 664, height: 1037, sizes: "(max-width: 1024px) 80vw, 560px" };
@@ -54,6 +55,22 @@ export default function Hero() {
     },
     { scope: root }
   );
+
+  // Three quick taps on the nav monogram: her name's weight sweeps up and settles,
+  // like the intro specimen.
+  useEffect(() => {
+    const onTap = (e: Event) => {
+      if ((e as CustomEvent<number>).detail !== 3 || reducedMotion() || !name.current) return;
+      const chars = name.current.querySelectorAll(".char");
+      gsap
+        .timeline()
+        .to(chars, { fontWeight: 900, duration: 0.5, ease: "power2.out", stagger: 0.03, overwrite: "auto" })
+        .to(chars, { fontWeight: 100, duration: 0.6, ease: "power2.inOut", stagger: 0.03 }, ">-0.2")
+        .to(chars, { fontWeight: 600, duration: 0.9, ease: EASE, stagger: 0.03 }, ">-0.25");
+    };
+    window.addEventListener(MONOGRAM_EVENT, onTap);
+    return () => window.removeEventListener(MONOGRAM_EVENT, onTap);
+  }, []);
 
   const nameWords = PERSON.name.split(" ");
 

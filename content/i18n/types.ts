@@ -83,8 +83,14 @@ export interface Dict {
     noSpeech: string;
     image: string;
     noTimeLimit: string;
+    notFound: string;
+    /** Handwritten beside a Substack post from the last two months. */
+    freshInk: string;
+    /** Handwritten beside a project added in the last two months. */
+    newWork: string;
+    privacyNote: string;
   };
-  alt: { portrait: string; ona: string; shipping: string };
+  alt: { portrait: string; ona: string; shipping: string; privacylens: string };
   proof: [string, string, string, string];
   projects: Record<string, ProjectCopy>;
   experience: Record<string, { role: string; location: string; bullets: string[] }>;

@@ -1,0 +1,13 @@
+{
+  "//": "Addresses from her earlier static site (index.html, portfolio.html, the /arcade page and its images), so links already shared keep working. Used by next.config.ts and checked by scripts/verify-site.mjs.",
+  "redirects": [
+    ["/index.html", "/"],
+    ["/portfolio.html", "/"],
+    ["/arcade", "/#simulator"],
+    ["/images/TATYANA-PP.jpg", "/images/tatyana-portrait.webp"],
+    ["/images/Tatyana-profile.JPG", "/images/tatyana-portrait.webp"],
+    ["/images/background.jpg", "/images/tatyana-closeup.jpg"],
+    ["/images/logo.jpg", "/icons/icon-512.png"],
+    ["/images/og.jpg", "/opengraph-image"]
+  ]
+}

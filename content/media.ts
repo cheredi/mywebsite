@@ -13,4 +13,10 @@ export const PROJECT_MEDIA: Record<string, { src: string; width: number; height:
     height: 1000,
     alt: "The ONA web app: “Spatial awareness reimagined for the visually impaired.”",
   },
+  privacylens: {
+    src: "/images/work/privacylens.webp",
+    width: 1100,
+    height: 575,
+    alt: "The PrivacyLens app: “Read the fine print — in plain language.”",
+  },
 };

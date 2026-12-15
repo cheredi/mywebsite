@@ -9,6 +9,7 @@ import { EASE, gsap, reducedMotion, useGSAP } from "@/lib/motion";
 import SplitHeading from "@/components/motion/SplitHeading";
 import Specimen from "@/components/motion/Specimen";
 import Arrow from "@/components/ui/Arrow";
+import FreshNote from "@/components/motion/FreshNote";
 
 function formatDate(value: string, locale: string) {
   const d = new Date(value);
@@ -99,7 +100,12 @@ export default function WritingRail({ posts, status: kind }: { posts: SubstackPo
                   <div className="post__img">
                     {post.imageUrl ? <Image src={post.imageUrl} alt="" fill sizes="420px" /> : null}
                   </div>
-                  {date ? <p className="mono post__date">{date}</p> : null}
+                  {date ? (
+                    <p className="mono post__date">
+                      {date}
+                      <FreshNote date={post.postDate} kind="post" id={post.canonicalUrl} />
+                    </p>
+                  ) : null}
                   <h3 className="post__title">{post.title}</h3>
                   <p className="post__excerpt">{post.description}</p>
                 </a>

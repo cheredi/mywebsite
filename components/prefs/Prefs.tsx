@@ -2,6 +2,7 @@
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { DEFAULT_LANG, DICTS, isLang, type Dict, type Lang } from "@/content/i18n";
+import { THEME_COLORS } from "@/content/site";
 
 export type ThemePref = "system" | "light" | "dark";
 
@@ -49,6 +50,18 @@ function applyTheme(pref: ThemePref) {
   const d = document.documentElement;
   d.dataset.themePref = pref;
   d.dataset.theme = pref === "system" ? (darkQuery().matches ? "dark" : "light") : pref;
+  syncThemeColor();
+}
+
+/**
+ * Every theme-color tag (Next.js writes one per media query) follows the theme
+ * actually shown, so a Dark choice on a light OS gets a dark browser bar.
+ */
+function syncThemeColor() {
+  const color = THEME_COLORS[document.documentElement.dataset.theme === "dark" ? "dark" : "light"];
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+    if (m.content !== color) m.content = color;
+  });
 }
 
 function applyLang(lang: Lang) {
@@ -82,6 +95,16 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
     applyLang(lang);
     document.documentElement.dataset.ready = "1";
   }, [lang, ready]);
+
+  // Next.js rewrites the theme-color tags with their defaults on client-side
+  // navigation; put them back whenever <head> changes.
+  useEffect(() => {
+    if (!ready) return undefined;
+    const observer = new MutationObserver(syncThemeColor);
+    observer.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ["content"] });
+    syncThemeColor();
+    return () => observer.disconnect();
+  }, [ready]);
 
   // Follow the operating system while the preference is "system".
   useEffect(() => {

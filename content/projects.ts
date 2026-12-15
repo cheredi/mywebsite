@@ -2,6 +2,37 @@ import { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    slug: "privacylens",
+    title: "PrivacyLens - AI Privacy Policy Explainer",
+    description:
+      "An AI-powered assistant that explains website privacy policies in plain language, answers questions about them with evidence, and is upfront about what a policy leaves unclear or doesn't say at all. Every finding links back to the exact excerpt it came from.",
+    meta: [
+      {
+        label: "Philosophy",
+        text: "Inform, don't persuade: no privacy scores, no \"safe/unsafe\" labels, no recommendations about whether to use a service.",
+      },
+      {
+        label: "Under the Hood",
+        text: "Policies are cleaned, split into section-aware chunks, embedded with Sentence Transformers and indexed in FAISS for the session only. Answers are generated from retrieved excerpts alone as Pydantic-validated JSON, and every citation is checked against what was actually retrieved: fabricated sources are removed and unsupported claims are flagged. URL fetching is SSRF-hardened, policy text is treated as untrusted to resist prompt injection, and 86 tests cover the pipeline end to end.",
+      },
+    ],
+    tags: ["RAG", "FAISS", "Sentence Transformers", "OpenAI", "Pydantic", "Streamlit"],
+    filterTags: ["rag", "nlp"],
+    addedAt: "2026-12-15",
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://privacylenz.streamlit.app/",
+        variant: "primary",
+      },
+      {
+        label: "GitHub Repo",
+        href: "https://github.com/cheredi/PrivacyLens",
+        variant: "secondary",
+      },
+    ],
+  },
+  {
     slug: "shipping-setup-assistant",
     title: "Shipping Setup Assistant Prototype (Shopify-Style Assignment)",
     description:

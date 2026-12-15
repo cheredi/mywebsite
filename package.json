@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "generate:favicons": "node scripts/generate-favicons.mjs"
+    "generate:favicons": "node scripts/generate-favicons.mjs",
+    "generate:resume": "node scripts/print-resume.mjs",
+    "capture:film": "node scripts/capture-og-film.mjs",
+    "verify": "node scripts/verify-site.mjs"
   },
   "keywords": [],
   "author": "",
@@ -32,7 +35,8 @@
     "next": "^16.2.11",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "rss-parser": "^3.13.0"
+    "rss-parser": "^3.13.0",
+    "sharp": "^0.35.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -46,7 +50,6 @@
     "globals": "^16.4.0",
     "png-to-ico": "^3.0.2",
     "postcss": "^8.5.22",
-    "sharp": "^0.35.3",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.65.0"

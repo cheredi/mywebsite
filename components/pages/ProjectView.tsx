@@ -9,9 +9,11 @@ import SplitHeading from "@/components/motion/SplitHeading";
 import Reveal from "@/components/motion/Reveal";
 import TLink from "@/components/motion/TLink";
 import ParallaxImage from "@/components/ui/ParallaxImage";
+import ProjectVisual from "@/components/ui/ProjectVisual";
+import { youtubeId } from "@/lib/youtube";
 import Arrow from "@/components/ui/Arrow";
 
-const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona" };
+const ALT: Record<string, keyof Dict["alt"]> = { "shipping-setup-assistant": "shipping", "ona-assistive-ai": "ona", privacylens: "privacylens" };
 
 export default function ProjectView({ slug }: { slug: string }) {
   const t = useDict();
@@ -22,6 +24,10 @@ export default function ProjectView({ slug }: { slug: string }) {
   const nextCopy = t.projects[next.slug];
   const media = PROJECT_MEDIA[slug];
   const alt = media ? (ALT[slug] ? t.alt[ALT[slug]] : media.alt) : "";
+  // Her demo video, if she links one: the screenshot becomes its click-to-play poster.
+  const demoIndex = project.links?.findIndex((l) => youtubeId(l.href)) ?? -1;
+  const demo = demoIndex >= 0 ? project.links![demoIndex] : null;
+  const video = demo ? { id: youtubeId(demo.href)!, href: demo.href, label: copy.links[demoIndex] ?? demo.label } : undefined;
 
   return (
     <article>
@@ -43,12 +49,16 @@ export default function ProjectView({ slug }: { slug: string }) {
         ) : null}
         {media ? (
           <figure>
-            <ParallaxImage {...media} alt={alt} />
+            <ParallaxImage {...media} alt={alt} video={video} />
             <figcaption className="a11y-caption">
               {t.ui.image} {alt}
             </figcaption>
           </figure>
-        ) : null}
+        ) : (
+          <Reveal className="ph__visual" delay={0.2}>
+            <ProjectVisual project={project} t={t} />
+          </Reveal>
+        )}
       </header>
 
       <div className="container ph__body">

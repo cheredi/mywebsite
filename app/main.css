@@ -512,7 +512,8 @@ main {
 }
 
 .no-intro .loader,
-.loader[data-done="true"] {
+.loader[data-done="true"],
+html:not(.js) .loader {
   display: none;
 }
 
@@ -2077,6 +2078,165 @@ button.nav__icon {
   color: var(--cream);
 }
 
+.curtain__privacy {
+  flex-basis: 100%;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ================= Margin notes (components/motion/FreshNote.tsx) ================= */
+.note {
+  display: inline-block;
+  margin-inline-start: 12px;
+  vertical-align: -0.35em;
+  color: var(--accent);
+  line-height: 0;
+  transform: rotate(-5deg);
+  transform-origin: left bottom;
+  pointer-events: none;
+}
+
+.note svg {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note[data-state="waiting"] [data-ink] {
+  visibility: hidden;
+}
+
+.note--text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  vertical-align: -0.1em;
+}
+
+/* On the dark and berry project cards, her accent would vanish: write in cream. */
+.card--0 .note,
+.card--1 .note {
+  color: var(--cream);
+}
+
+/* ================= Hello tour (five taps on the monogram) ================= */
+.hello-tour {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 120;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 260px;
+  padding: 16px 32px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 18px 50px rgba(18, 16, 16, 0.16);
+  pointer-events: none;
+}
+
+.hello-tour__count,
+.hello-tour__lang {
+  color: var(--muted);
+}
+
+.hello-tour__line {
+  display: block;
+  overflow: hidden;
+  padding-inline: 0.12em;
+}
+
+.hello-tour__word {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 64px;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+/* ================= Project demo video and drawn visuals ================= */
+.ph__media--video {
+  position: relative;
+}
+
+.video__poster {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  color: var(--cream);
+  background: linear-gradient(to top, rgba(18, 16, 16, 0.5), rgba(18, 16, 16, 0.05) 60%);
+  text-decoration: none;
+}
+
+.video__play {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 8vw, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--berry);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.5s var(--ease), background 0.3s;
+}
+
+.video__play svg {
+  width: 38%;
+  margin-left: 6%;
+}
+
+.video__poster:hover .video__play,
+.video__poster:focus-visible .video__play {
+  transform: scale(1.08);
+  background: var(--berry-deep);
+}
+
+.video__label {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(18, 16, 16, 0.55);
+}
+
+.video__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+}
+
+.ph__visual {
+  display: grid;
+  place-items: center;
+  min-height: clamp(320px, 42vw, 560px);
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 20px;
+  background: var(--panel);
+}
+
+.ph__visual .qa {
+  max-width: 640px;
+}
+
+.ph__visual .frames {
+  max-width: 760px;
+}
+
 /* ================= Project page ================= */
 .ph {
   padding-top: clamp(140px, 16vw, 220px);
@@ -2275,7 +2435,21 @@ button.nav__icon {
 .lost h1 {
   font-size: clamp(3rem, 10vw, 8rem);
   letter-spacing: -0.055em;
-  margin: 16px 0 28px;
+  margin: 16px 0 12px;
+}
+
+.lost__note {
+  max-width: 34ch;
+  margin: 0 auto 28px;
+  color: var(--fg-2);
+}
+
+.lost__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 28px;
 }
 
 /* ================= Responsive ================= */
@@ -2570,8 +2744,63 @@ html.a11y .a11y-caption {
     visibility: visible !important;
   }
 
+  /* A compact two-column page: sections flow across pages, single entries don't split. */
+  .resume {
+    padding: 0;
+    font-size: 10pt;
+  }
+
+  .resume .spec__guides {
+    display: none;
+  }
+
+  .resume__top {
+    flex-wrap: nowrap;
+    padding-bottom: 14px;
+  }
+
+  .resume__name {
+    font-size: 34pt;
+  }
+
+  .resume__summary {
+    margin-top: 8px;
+  }
+
+  .resume__contact {
+    font-size: 9pt;
+    gap: 2px;
+  }
+
   .resume__section {
+    grid-template-columns: 1.15in minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 12px;
+  }
+
+  .resume__h {
+    break-after: avoid;
+  }
+
+  .resume__entry {
     break-inside: avoid;
-    padding-block: 14px;
+  }
+
+  .resume__entry + .resume__entry {
+    margin-top: 10px;
+  }
+
+  .resume__entry h3 {
+    font-size: 11.5pt;
+  }
+
+  .resume__entry p {
+    font-size: 9pt;
+  }
+
+  .resume__entry ul {
+    margin-top: 4px;
+    gap: 2px;
+    font-size: 9.5pt;
   }
 }

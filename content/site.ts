@@ -3,6 +3,12 @@
 
 export const SITE_URL = "https://tatyanaamugo.com";
 
+/** When the copy last changed (sitemap lastmod). Bump it whenever anything in content/ is edited. */
+export const CONTENT_UPDATED = "2026-10-30";
+
+/** Browser-bar colours: the page background in each theme (app/main.css --bg). */
+export const THEME_COLORS = { light: "#f1ece4", dark: "#121010" } as const;
+
 export const PERSON = {
   name: "Tatyana Amugo",
   email: "tatyanaamugo@gmail.com",

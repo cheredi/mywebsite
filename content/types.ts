@@ -17,6 +17,11 @@ export interface Project {
   badge?: string;
   highlight?: boolean;
   links?: ProjectLink[];
+  /**
+   * When the project was added to the site (YYYY-MM-DD). For two months after,
+   * a handwritten "New" appears beside its title. Leave unset for older work.
+   */
+  addedAt?: string;
 }
 
 export interface ExperienceEntry {
