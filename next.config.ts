@@ -17,22 +17,8 @@ const securityHeaders = [
 // already hashed and immutable.)
 const publicAssetCache = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
 
-// Social cards read fonts and images from disk (lib/og.tsx). The read path is
-// excluded from tracing, so ship these files with the card routes explicitly:
-// on Netlify the routes run as a server function and fail without them.
-const ogFiles = [
-  "./assets/**/*",
-  "./node_modules/@fontsource/inter/files/inter-latin-600-normal.woff",
-  "./node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff",
-  "./node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff",
-];
-
 const nextConfig: NextConfig = {
-  outputFileTracingIncludes: {
-    "/opengraph-image": ogFiles,
-    "/resume/opengraph-image": ogFiles,
-    "/work/[slug]/opengraph-image": ogFiles,
-  },
+
   images: {
     remotePatterns: [
       // Substack serves post cover images from these CDN hosts.
@@ -48,6 +34,7 @@ const nextConfig: NextConfig = {
       { source: "/images/:path*", headers: publicAssetCache },
       { source: "/icons/:path*", headers: publicAssetCache },
       { source: "/videos/:path*", headers: publicAssetCache },
+      { source: "/og/:path*", headers: publicAssetCache },
       {
         source: "/resume.pdf",
         headers: [

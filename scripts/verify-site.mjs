@@ -228,12 +228,19 @@ try {
   for (const icon of manifest.icons ?? []) check((await get(`${base}${icon.src}`)).status === 200, `manifest icon ${icon.src} missing`);
 
   // ---------- redirects ----------
-  for (const [from, to] of legacy) {
+  // A pattern like /work/:slug/… is tried with one real project.
+  const workSlug = routes.find((r) => r.startsWith("/work/"))?.split("/")[2];
+  for (const [pattern, target] of legacy) {
+    const from = pattern.replace(":slug", workSlug);
+    const to = target.replace(":slug", workSlug);
     const res = await get(`${base}${from}`, { redirect: "manual" });
     const location = res.headers.get("location")?.replace(base, "");
     check(res.status === 301 && location === to, `${from} should 301 to ${to} (got ${res.status} ${location ?? ""})`);
     check((await get(`${base}${to.split("#")[0]}`)).status === 200, `redirect target ${to} is missing`);
   }
+
+  // The card renderer only answers for `npm run generate:og`; the live site serves public/og/.
+  check((await get(`${base}/og/home`)).status === 404, "/og/home should be a 404 outside generate:og");
 
   // ---------- 404 ----------
   const missingPage = await get(`${base}/no-such-page-${Date.now()}`);
